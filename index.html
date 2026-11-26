@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wajed Guermessi — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident young engineer, precise, workshop-honest.
+   IDEA: the page behaves like a car's diagnostic instrument cluster read out on a steel panel.
+   PICTURE: a large gauge dial with a red needle above the signal chain car → ESP32 → MQTT → API → screen.
+   COLOUR and TYPE: steel #d5dbe0, black, white, alarm red #e8251a; night #16191c. Inter Tight 600 + Inter.
+   LAYOUT: hero cluster full band, then projects as instrument panels, hanging-date timeline, skills grid, contact band. */
+:root{color-scheme:light dark;
+--bg:light-dark(#eef1f3,#16191c);
+--panel:light-dark(#d5dbe0,#22272b);
+--card:light-dark(#ffffff,#1c2024);
+--ink:light-dark(#0f1215,#eef1f3);
+--soft:light-dark(#4a535b,#a7b0b8);
+--line:light-dark(#b9c1c8,#353b41);
+--red:#e8251a;
+--screen:#121518}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,4vw,38px);margin-bottom:24px}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:12px max(5vw,16px)}
+nav b{font-family:"Inter Tight";font-size:18px;margin-right:auto}
+nav b i{font-style:normal;color:var(--red)}
+nav a{text-decoration:none;font-size:15px;color:var(--soft);padding:8px 2px}
+nav a:hover,nav a:focus-visible{color:var(--ink)}
+
+/* hero */
+.hero{background:var(--panel)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.role{font-size:17px;color:var(--soft);margin:14px 0 22px}
+.lead{font-size:17px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:18px;font-size:15px;color:var(--soft)}
+.meta span{white-space:nowrap}
+
+.cluster{background:var(--screen);color:#eef1f3;border-radius:18px;padding:18px 18px 16px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 24px 48px -24px rgba(0,0,0,.45)}
+.dial{position:relative;aspect-ratio:400/230;width:100%}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.readout{text-align:center;margin-top:4px}
+.readout strong{display:block;font:700 clamp(22px,3.2vw,32px) "Inter Tight",sans-serif}
+.readout small{font-size:13px;color:#a7b0b8}
+.chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin-top:12px}
+.chain span{font-size:13px;font-weight:600;padding:7px 11px;border-radius:999px;background:#22272b;border:1px solid #353b41;white-space:nowrap}
+.chain i{font-style:normal;color:var(--red);font-weight:700}
+.chain span.on{border-color:var(--red)}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:20px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:14px}
+h2.sub{margin-top:48px}
+.mine{margin:0;font-weight:600;color:var(--red)}
+.proj .tag{font-size:14px;color:var(--soft)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0}
+.flow div{background:var(--panel);border-radius:10px;padding:10px 8px;text-align:center;font-size:13px;line-height:1.3;position:relative}
+.flow div b{display:block;font-size:14px;font-family:"Inter Tight"}
+.flow div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:6px;height:2px;background:var(--red)}
+.branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.branches div{border-radius:10px;padding:12px 10px;color:#fff;font:600 14px/1.3 "Inter Tight",sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font-size:13px;padding:5px 10px;border-radius:6px;border:1px solid var(--line);white-space:nowrap}
+.proj ul{margin:0;padding-left:18px}.proj li{margin-bottom:6px}
+
+/* timeline */
+.alt{background:var(--panel)}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.when{font:700 26px/1 "Inter Tight",sans-serif}
+.when small{display:block;font:500 14px Inter,sans-serif;color:var(--soft);margin-top:6px}
+.tl h3{margin-bottom:4px}
+.tl .org{color:var(--soft);margin-bottom:8px}
+.tl ul{margin:0;padding-left:18px}
+.kind{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-left:8px}
+
+/* skills */
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,48px)}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.sk{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.sk h3{font-size:17px;margin-bottom:10px}
+.lang{display:grid;gap:16px}
+.lang div{display:grid;gap:6px}
+.lang .row{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.lang .row span{font-weight:400;color:var(--soft);white-space:nowrap}
+.bar{height:8px;border-radius:4px;background:var(--panel);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:4px}
+.edu{margin-top:28px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+
+/* contact */
+.contact{background:var(--screen);color:#eef1f3}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end}
+.contact p{color:#a7b0b8}
+.clist{display:grid;gap:10px;font-size:17px}
+.clist a,.clist span{word-break:break-word}
+.contact .btn{border-color:#eef1f3;color:#eef1f3}
+.contact .btn.main{border-color:var(--red);color:#fff}
+#copied{font-size:14px;color:#a7b0b8;min-height:20px}
+footer{padding:18px max(5vw,16px);font-size:13px;color:#a7b0b8;background:var(--screen);border-top:1px solid #2a3035}
+
+@media(max-width:860px){.hero .wrap,.grid2,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+ .tl li{grid-template-columns:minmax(0,1fr);gap:8px}
+ .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow div::after{display:none}
+ .branches{grid-template-columns:minmax(0,1fr)}
+ nav a{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@keyframes sweep{from{transform:rotate(-90deg)}to{transform:rotate(38deg)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+#needle{transform-origin:200px 200px;transform:rotate(38deg);animation:sweep 1.6s cubic-bezier(.3,1.4,.5,1) .3s both}
+.led{animation:pulse 1.8s ease-in-out infinite}
+</style>
+</head>
+<body>
+
+<nav aria-label="Navigation principale"><div class="wrap">
+  <b>Wajed<i>.</i>G</b>
+  <a href="#projets">Projets</a>
+  <a href="#experience">Expérience</a>
+  <a href="#competences">Compétences</a>
+  <a href="#contact">Contact</a>
+</div></nav>
+
+<header class="hero band"><div class="wrap">
+  <div>
+    <h1>Wajed Guermessi</h1>
+    <p class="role">Élève ingénieur IT · IoT &amp; Systèmes embarqués · Développeur Full-Stack</p>
+    <p class="lead">Je conçois des systèmes complets, du boîtier branché sur la prise OBD-II d'une voiture jusqu'à l'application web qui affiche le diagnostic. Quatre stages dans l'automobile à Djerba et chez KGS m'ont appris à construire pour de vrais utilisateurs.</p>
+    <div class="actions">
+      <a class="btn main" href="#projets">Voir mes projets</a>
+      <a class="btn" href="#contact">Me contacter</a>
+    </div>
+    <div class="meta"><span>Djerba Midoun, Tunisie</span><span>4e année · ESPRIT</span></div>
+  </div>
+
+  <div class="cluster" aria-label="Illustration : tableau de bord de diagnostic automobile">
+    <div class="dial">
+      <svg viewBox="0 0 400 230" aria-hidden="true">
+        <defs>
+          <linearGradient id="arcg" x1="0" x2="1"><stop offset="0" stop-color="#3a4248"/><stop offset=".72" stop-color="#8a949c"/><stop offset=".86" stop-color="#e8251a"/></linearGradient>
+          <radialGradient id="hub"><stop offset="0" stop-color="#4a535b"/><stop offset="1" stop-color="#1c2024"/></radialGradient>
+        </defs>
+        <path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="#22272b" stroke-width="26" stroke-linecap="round"/>
+        <path d="M40 200 A160 160 0 0 1 360 200" fill="none" stroke="url(#arcg)" stroke-width="6" stroke-linecap="round"/>
+        <g id="ticks"></g>
+        <g id="needle">
+          <path d="M200 200 L196 196 L200 62 L204 196 Z" fill="#e8251a"/>
+        </g>
+        <circle cx="200" cy="200" r="16" fill="url(#hub)" stroke="#5a646c"/>
+        <circle class="led" cx="62" cy="40" r="5" fill="#e8251a"/>
+        <text x="74" y="45" fill="#a7b0b8" font-size="14" font-family="Inter">OBD-II</text>
+      </svg>
+    </div>
+    <div class="readout"><strong>Diagnostic connecté</strong><small>capteur → cloud → écran</small></div>
+    <div class="chain" aria-label="Chaîne du projet de diagnostic">
+      <span>Véhicule</span><i>→</i><span class="on">ESP32 + ELM327</span><i>→</i><span>MQTT</span><i>→</i><span>Spring Boot + IA</span><i>→</i><span>Angular</span>
+    </div>
+  </div>
+</div></header>
+
+<section id="projets" class="band"><div class="wrap">
+  <h2>Projets personnels</h2>
+  <div class="projects">
+    <article class="proj">
+      <div class="tag">Projet personnel · 2026</div>
+      <h3>Diagnostic automobile intelligent : OBD-II, IoT et IA</h3>
+      <p>Un boîtier branché sur la prise OBD-II lit les mesures du moteur chaque seconde, en lecture seule, et les envoie en MQTT chiffré. Le diagnostic en un clic croise règles expertes, codes défauts et IA, puis propose des causes probables et des recommandations classées par urgence.</p>
+      <ul>
+        <li>Mode garage multi-marques : identification par VIN, 60 marques vendues en Tunisie</li>
+        <li>IA : classification de pannes XGBoost + détection d'anomalies, servie par FastAPI</li>
+        <li>MQTT/TLS avec ACL par boîtier, JWT, BCrypt, 20 contrôles automatiques de bout en bout</li>
+      </ul>
+      <div class="flow">
+        <div><b>Capteur</b>ESP32 + ELM327</div>
+        <div><b>Transport</b>MQTT sécurisé</div>
+        <div><b>API</b>Spring Boot</div>
+        <div><b>Analyse</b>IA Python</div>
+        <div><b>Interface</b>Angular</div>
+      </div>
+      <div class="chips"><span>ESP32</span><span>MQTT / TLS</span><span>Java 21 · Spring Boot</span><span>PostgreSQL</span><span>XGBoost</span><span>Angular</span></div>
+    </article>
+
+    <article class="proj">
+      <div class="tag">Plateforme web · 2026</div>
+      <h3>Plateforme du Groupe LCA</h3>
+      <p>Une seule plateforme pour les trois branches du groupe : réservation d'atelier avec créneaux calculés côté serveur, catalogues de véhicules, demandes de devis et d'essai, et un espace d'administration complet.</p>
+      <div class="branches">
+        <div style="background:#D62828">LCA Garage</div>
+        <div style="background:#C8102E">LCA Chery</div>
+        <div style="background:#1F4E9C">Dongfeng &amp; DFSK</div>
+      </div>
+      <ul>
+        <li>Deux backends interchangeables, mêmes routes et même JSON : Symfony 7.4 / MySQL et Spring Boot / PostgreSQL</li>
+        <li>JWT et 4 rôles, 20 entités, journal d'audit, notifications par événements</li>
+        <li>Mis en ligne sur Render (Docker), Neon et Cloudflare Pages, CI GitHub Actions</li>
+      </ul>
+      <div class="chips"><span>Angular 18</span><span>Symfony 7.4</span><span>Spring Boot</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span></div>
+    </article>
+  </div>
+
+  <h2 class="sub">Projets académiques — ESPRIT</h2>
+  <div class="projects">
+    <article class="proj">
+      <div class="tag">PIDEV 3A · 2026 · projet d'équipe</div>
+      <h3>TravelMate — plateforme de voyage</h3>
+      <p>Une plateforme pour organiser un voyage de bout en bout : destinations, hébergements, transports et événements, avec réservation et paiement en ligne.</p>
+      <p class="mine">Ma partie : le module Utilisateurs</p>
+      <ul>
+        <li>Inscription, connexion classique, connexion Google (OAuth2) et connexion par reconnaissance faciale (face-api.js)</li>
+        <li>Mot de passe oublié avec contrôle de robustesse, profil avec avatar généré et QR code</li>
+        <li>Administration des comptes et historique des connexions filtrable, avec statistiques</li>
+      </ul>
+      <div class="chips"><span>Symfony 6.4</span><span>Symfony Security</span><span>Twig</span><span>Doctrine</span><span>OAuth2</span><span>face-api.js</span></div>
+    </article>
+    <article class="proj">
+      <div class="tag">Projet Web 2A · projet d'équipe</div>
+      <h3>EduPro Hub — plateforme de formation</h3>
+      <p>Un espace qui réunit étudiants et formateurs : inscriptions, cours, formations, offres de stage, réclamations et messagerie, avec un front office et un back office.</p>
+      <p class="mine">Ma partie : le module Utilisateurs</p>
+      <ul><li>Inscription, connexion et gestion des inscrits dans le back office</li></ul>
+      <div class="chips"><span>PHP · MVC</span><span>PDO / MySQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="experience" class="band alt"><div class="wrap">
+  <h2>Expérience</h2>
+  <ol class="tl">
+    <li>
+      <div class="when">2026<small>juil. – août</small></div>
+      <div><h3>Développeur Full-Stack <span class="kind">Stage d'été</span></h3><div class="org">KGS — Kilani Groupe Services · 1er juillet – 14 août 2026</div>
+      <ul><li>Plateforme « Visites Accompagnées (VAD) » : les superviseurs évaluent les visites des délégués médicaux auprès des médecins, puis suivent les plans d'action et les jurys</li><li>Backend Spring Boot 3 / PostgreSQL : 26 migrations Flyway, JWT + BCrypt, 6 profils d'accès, journal d'audit</li><li>Frontend Angular 22 : 13 modules, indicateurs par région et par équipe, notifications en temps réel (SSE)</li></ul></div>
+    </li>
+    <li>
+      <div class="when">2025<small>août</small></div>
+      <div><h3>Développeur Web <span class="kind">Stage</span></h3><div class="org">Chery Djerba</div>
+      <ul><li>Conception et développement du site web de l'entreprise</li><li>Intégration frontend (HTML, CSS, JavaScript) et backend Symfony</li><li>Collaboration directe avec l'équipe technique interne</li></ul></div>
+    </li>
+    <li>
+      <div class="when">2024<small>juin</small></div>
+      <div><h3>Commercial <span class="kind">Stage</span></h3><div class="org">Dongfeng Djerba</div>
+      <ul><li>Prospection, suivi et fidélisation de la clientèle</li><li>Présentation et argumentation des véhicules du catalogue</li></ul></div>
+    </li>
+    <li>
+      <div class="when">2023<small>juin</small></div>
+      <div><h3>Réceptionniste <span class="kind">Stage</span></h3><div class="org">Chery Djerba</div>
+      <ul><li>Accueil physique et téléphonique des clients</li><li>Gestion des dossiers et coordination administrative</li></ul></div>
+    </li>
+  </ol>
+</div></section>
+
+<section id="competences" class="band"><div class="wrap grid2">
+  <div>
+    <h2>Compétences</h2>
+    <div class="skills" id="skills"></div>
+  </div>
+  <div>
+    <h2>Langues</h2>
+    <div class="lang" id="langs"></div>
+    <div class="edu">
+      <h3>Formation</h3>
+      <p style="margin:8px 0 4px"><strong>Cycle ingénieur en informatique — ESPRIT</strong></p>
+      <p style="color:var(--soft);margin:0">4e année en cours (2026–2027), option IoT &amp; Systèmes embarqués</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact" class="band contact"><div class="wrap">
+  <div>
+    <h2>Travaillons ensemble</h2>
+    <p>Ouvert aux stages, au projet de fin d'études et aux collaborations en IoT et développement web.</p>
+    <div class="actions">
+      <button class="btn main" id="copy" type="button">Copier mon e-mail</button>
+      <a class="btn" href="https://github.com/wajedgrr">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/wajed-guermessi-a4897b2b1/">LinkedIn</a>
+    </div>
+    <div id="copied" aria-live="polite"></div>
+  </div>
+  <div class="clist">
+    <a href="mailto:wajedguermessi58@gmail.com">wajedguermessi58@gmail.com</a>
+    <a href="tel:+21658806597">+216 58 806 597</a>
+    <span>Djerba Midoun, Tunisie</span>
+  </div>
+</div></section>
+<footer><div class="wrap">© 2026 Wajed Guermessi</div></footer>
+
+<script>
+{
+  const skills=[
+    ['Frontend',['Angular','TypeScript','Angular Material','Twig','HTML','CSS / SCSS','JavaScript']],
+    ['Backend',['Spring Boot (Java)','Spring Security','Symfony (PHP)','API REST','JWT','OAuth2']],
+    ['Bases de données',['PostgreSQL','MySQL','JPA','Flyway','Doctrine ORM']],
+    ['IoT & embarqué',['ESP32','ELM327 / OBD-II','MQTT / Mosquitto','TLS']],
+    ['IA & données',['Python','scikit-learn','XGBoost','FastAPI','Hugging Face']],
+    ['DevOps & qualité',['Git','GitHub Actions','Docker','Render','Cloudflare Pages','PHPUnit','PHPStan']]
+  ];
+  const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  document.getElementById('skills').innerHTML=skills.map(([t,l])=>
+    `<div class="sk"><h3>${esc(t)}</h3><div class="chips">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+  const langs=[['Arabe','Langue maternelle',100],['Français','Courant',85],['Anglais','Intermédiaire',60]];
+  document.getElementById('langs').innerHTML=langs.map(([n,l,p])=>
+    `<div><div class="row">${esc(n)}<span>${esc(l)}</span></div><div class="bar"><i style="width:${p}%"></i></div></div>`).join('');
+
+  const g=document.getElementById('ticks');let t='';
+  for(let i=0;i<=40;i++){
+    const a=Math.PI*(1-i/40),major=i%5===0,r1=major?132:140,r2=150;
+    const x1=200+r1*Math.cos(a),y1=200-r1*Math.sin(a),x2=200+r2*Math.cos(a),y2=200-r2*Math.sin(a);
+    t+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${i>=34?'#e8251a':'#8a949c'}" stroke-width="${major?3:1.5}" stroke-linecap="round"/>`;
+    if(major){const rl=112;t+=`<text x="${(200+rl*Math.cos(a)).toFixed(1)}" y="${(205-rl*Math.sin(a)).toFixed(1)}" fill="#a7b0b8" font-size="14" font-family="Inter" text-anchor="middle">${i/5}</text>`}
+  }
+  g.innerHTML=t;
+
+  const btn=document.getElementById('copy'),msg=document.getElementById('copied');
+  btn.addEventListener('click',async()=>{
+    try{await navigator.clipboard.writeText('wajedguermessi58@gmail.com');msg.textContent='Adresse copiée.'}
+    catch(e){msg.textContent='Copie impossible ici : wajedguermessi58@gmail.com'}
+  });
+}
+</script>
+</body>
+</html>
