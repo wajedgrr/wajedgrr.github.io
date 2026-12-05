@@ -76,6 +76,8 @@ h2.sub{margin-top:48px}
 .flow div{background:var(--panel);border-radius:10px;padding:10px 8px;text-align:center;font-size:13px;line-height:1.3;position:relative}
 .flow div b{display:block;font-size:14px;font-family:"Inter Tight"}
 .flow div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:6px;height:2px;background:var(--red)}
+.flow.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.proj.wide{grid-column:1/-1}
 .branches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .branches div{border-radius:10px;padding:12px 10px;color:#fff;font:600 14px/1.3 "Inter Tight",sans-serif}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
@@ -121,7 +123,7 @@ footer{padding:18px max(5vw,16px);font-size:13px;color:#a7b0b8;background:var(--
 @media(max-width:860px){.hero .wrap,.grid2,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
  .tl li{grid-template-columns:minmax(0,1fr);gap:8px}
- .flow{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flow,.flow.four{grid-template-columns:repeat(2,minmax(0,1fr))}
  .flow div::after{display:none}
  .branches{grid-template-columns:minmax(0,1fr)}
  nav a{font-size:14px}
@@ -217,6 +219,26 @@ footer{padding:18px max(5vw,16px);font-size:13px;color:#a7b0b8;background:var(--
         <li>Mis en ligne sur Render (Docker), Neon et Cloudflare Pages, CI GitHub Actions</li>
       </ul>
       <div class="chips"><span>Angular 18</span><span>Symfony 7.4</span><span>Spring Boot</span><span>MySQL</span><span>PostgreSQL</span><span>Docker</span></div>
+    </article>
+
+    <article class="proj wide">
+      <div class="tag">Projet personnel · 2026</div>
+      <h3>rayi — cartes d'avis Google en QR Code et NFC</h3>
+      <p>Une carte PVC avec QR Code et puce NFC qui envoie le client directement sur la page officielle d'avis Google d'un commerce. J'ai conçu toute la chaîne : éditeur de carte, export pour l'imprimeur, commandes, statistiques de scans et espace dédié à chaque commerçant, en français et en arabe.</p>
+      <ul>
+        <li>Redirection sans filtrage : aucune question avant Google, et les liens sont validés par une liste blanche d'hôtes Google pour empêcher toute redirection vers un site tiers</li>
+        <li>Les scans sont servis par un Cloudflare Worker branché sur Neon : la carte répond même quand le serveur est endormi. Comptage anonyme, sans adresse IP</li>
+        <li>Éditeur de carte recto-verso en SVG, export PDF 600 dpi avec fond perdu, encodage du lien pour puces NFC (NDEF, NTAG213 / NTAG215)</li>
+        <li>Spring Boot 3 / PostgreSQL : 19 migrations Flyway, JWT + BCrypt, 3 rôles dont un espace commerçant en lecture seule, tests d'intégration sur base jetable (Testcontainers)</li>
+        <li>Rapports mensuels par e-mail, alertes de cartes sans scan et sauvegardes hebdomadaires de la base, planifiés avec GitHub Actions</li>
+      </ul>
+      <div class="flow four">
+        <div><b>Scan</b>QR Code ou puce NFC</div>
+        <div><b>Redirection</b>Cloudflare Worker</div>
+        <div><b>Données</b>Neon PostgreSQL</div>
+        <div><b>Gestion</b>Spring Boot + Angular</div>
+      </div>
+      <div class="chips"><span>Angular 21</span><span>Java 21 · Spring Boot 3</span><span>PostgreSQL / Neon</span><span>Cloudflare Workers</span><span>NFC / QR Code</span><span>Docker · Render</span><span>GitHub Actions</span></div>
     </article>
   </div>
 
@@ -314,7 +336,7 @@ footer{padding:18px max(5vw,16px);font-size:13px;color:#a7b0b8;background:var(--
     ['Bases de données',['PostgreSQL','MySQL','JPA','Flyway','Doctrine ORM']],
     ['IoT & embarqué',['ESP32','ELM327 / OBD-II','MQTT / Mosquitto','TLS']],
     ['IA & données',['Python','scikit-learn','XGBoost','FastAPI','Hugging Face']],
-    ['DevOps & qualité',['Git','GitHub Actions','Docker','Render','Cloudflare Pages','PHPUnit','PHPStan']]
+    ['DevOps & qualité',['Git','GitHub Actions','Docker','Render','Cloudflare Pages','Cloudflare Workers','PHPUnit','PHPStan']]
   ];
   const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   document.getElementById('skills').innerHTML=skills.map(([t,l])=>
